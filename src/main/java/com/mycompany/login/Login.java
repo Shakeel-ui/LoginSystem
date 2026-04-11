@@ -104,7 +104,7 @@ public class Login {
         } 
     } 
  
-    /*
+
     // ================= REGISTER USER ================= 
 
     public void registerUser() { 
@@ -128,7 +128,7 @@ public class Login {
         System.out.println(registerCellPhoneNumber()); 
 
     } 
-*/
+
     /*
     // ================= LOGIN ================= 
 
