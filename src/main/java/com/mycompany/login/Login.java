@@ -12,13 +12,13 @@ import java.util.Scanner;
 import java.util.regex.Pattern; 
 
 public class Login { 
-  /*  
+    
     public String username; 
     public String password; 
     public String phoneNumber; 
     public String firstName; 
     public String lastName; 
-    */
+    
 /*
     //========== Unit Tests ==============
     public void setUsername(String username) {
@@ -33,7 +33,7 @@ public class Login {
     */
     
     Scanner input = new Scanner(System.in); 
-  /*  
+ 
     // ================= USERNAME ================= 
 
     public boolean checkUserName() { 
@@ -55,7 +55,7 @@ public class Login {
 
         } 
     } 
-*/
+
     /*
     // ================= PASSWORD ================= 
 
