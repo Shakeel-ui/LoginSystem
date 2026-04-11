@@ -79,7 +79,7 @@ public class Login {
         } 
     } 
     
-    /*
+  
     // ================= PHONE ================= 
 
     public boolean checkCellPhoneNumber() { 
@@ -103,7 +103,7 @@ public class Login {
 
         } 
     } 
-    */
+ 
     /*
     // ================= REGISTER USER ================= 
 
