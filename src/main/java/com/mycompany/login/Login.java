@@ -56,7 +56,7 @@ public class Login {
         } 
     } 
 
-    /*
+
     // ================= PASSWORD ================= 
 
     public boolean checkPasswordComplexity() { 
@@ -78,7 +78,7 @@ public class Login {
                   + "characters,a capital letter, a number, and a special character."; 
         } 
     } 
-*/
+    
     /*
     // ================= PHONE ================= 
 
