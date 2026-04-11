@@ -18,8 +18,7 @@ public class Login {
     public String phoneNumber; 
     public String firstName; 
     public String lastName; 
-    
-/*
+      
     //========== Unit Tests ==============
     public void setUsername(String username) {
         this.username = username;
@@ -30,7 +29,6 @@ public class Login {
     public void setPhoneNumber(String phoneNumber) {
     this.phoneNumber = phoneNumber; 
 }
-    */
     
     Scanner input = new Scanner(System.in); 
  
@@ -55,7 +53,6 @@ public class Login {
 
         } 
     } 
-
 
     // ================= PASSWORD ================= 
 
@@ -129,7 +126,7 @@ public class Login {
 
     } 
 
-    /*
+    
     // ================= LOGIN ================= 
 
     public boolean loginUser(String enteredUsername, String enteredPassword) { 
@@ -163,7 +160,7 @@ public class Login {
         System.out.println(returnLoginStatus(status)); 
 
     } 
-*/
+
     // ================= MAIN ================= 
 
     public static void main(String[] args) { 
@@ -172,6 +169,5 @@ public class Login {
         obj.login(); 
         
      } 
-
 } 
 
