@@ -22,6 +22,7 @@ public class Menu {
         obj.login(); 
         System.out.println("Welcome to QuickChat."); 
 
+        // Options
         int option; 
 
         do { 
