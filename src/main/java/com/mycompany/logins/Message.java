@@ -9,6 +9,7 @@ import java.util.Random;
  * @author ShakeelSwartz
  */
 public class Message {
+    /*
     private String messageID; 
     private int numMessagesSent; 
     private String recipient; 
@@ -136,7 +137,7 @@ public class Message {
         return messageHash; 
 
     } 
-    // ============= JSON File storage ==============
+   */ // ============= JSON File storage ==============
 public void storeMessage() { 
 
     try { 
