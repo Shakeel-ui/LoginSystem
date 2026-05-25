@@ -136,7 +136,7 @@ public class Message {
         return messageHash; 
 
     } 
-    
+    // JSON Filestorage
 public void storeMessage() { 
 
     try { 
