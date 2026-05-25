@@ -36,7 +36,7 @@ public class Message {
         messageID = String.valueOf(number); 
 
     } 
-/*
+
     public boolean checkMessageID() { 
 
         return messageID.length() <= 10; 
@@ -55,7 +55,7 @@ public class Message {
 
         } 
     } 
-*/
+
     public String createMessageHash() { 
 
         String[] words = message.split(" "); 
@@ -88,7 +88,7 @@ public class Message {
     } 
 
     // Send / Store / Discard 
-/*
+
     public String sentMessage(int choice) { 
 
         switch (choice) { 
@@ -105,7 +105,7 @@ public class Message {
 
         } 
     } 
-*/
+
     // Print message details 
 
     public String printMessages() { 
