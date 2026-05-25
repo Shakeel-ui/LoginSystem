@@ -136,7 +136,7 @@ public class Message {
         return messageHash; 
 
     } 
-    /* ============= JSON File storage ==============
+    // ============= JSON File storage ==============
 public void storeMessage() { 
 
     try { 
@@ -158,5 +158,5 @@ public void storeMessage() {
     } 
 
 }
-*/
+
 }
