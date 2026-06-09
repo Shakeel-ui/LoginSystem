@@ -17,7 +17,7 @@ public class Menu {
         // LOGIN SECTION =====
 
         obj.registerUser(); 
-        obj.login(); 
+        obj.login();       
         System.out.println("Welcome to QuickChat."); 
 
         // Options
@@ -93,7 +93,7 @@ public class Menu {
                 case 3: 
                  System.out.println("Goodbye.");
                     case 4: 
-                        int storedChoice; 
+                        int storedChoice ; 
                     
                do { 
 
@@ -110,8 +110,10 @@ public class Menu {
         input.nextLine(); 
 
         switch (storedChoice) { 
-
+ //
             case 1: 
+                String sender = obj.getName();
+                System.out.println("Sender: "+ sender + "(" + obj.phoneNumber + ")");
                 msg.displayStoredMessages(); 
                 break; 
             case 2: 
@@ -125,15 +127,11 @@ public class Menu {
                 break; 
 
             case 4: 
-
-                System.out.print("Enter recipient: "); 
-                String recipientSearch = input.nextLine(); 
-                System.out.println(msg.searchRecipient(recipientSearch)); 
-
+                System.out.print("Enter recipient number: "); 
+                String recipient = input.nextLine(); 
+                Message.searchRecipient(recipient);  
                 break; 
-
             case 5: 
-
                 System.out.print("Enter Message Hash: "); 
                 String hash = input.nextLine(); 
                 System.out.println(msg.deleteMessage(hash)); 
@@ -147,7 +145,7 @@ public class Menu {
                 break; 
             default: 
                 System.out.println("Invalid option."); 
-
+//
         } 
 
            } 

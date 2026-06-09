@@ -1,5 +1,4 @@
 package com.mycompany.login;
-import java.util.ArrayList;
 import java.util.Random;
 
 /**
@@ -14,22 +13,18 @@ public class Message {
     private String message; 
     private String messageHash; 
     private String status;
+    // ====== Array Declarations =======
     
     private static String[] sentMessages = new String[100]; 
     private static String[] storedMessages = new String[100]; 
     private static String[] disregardedMessages = new String[100]; 
     private static String[] messageHashes = new String[100]; 
     private static String[] messageIDs = new String[100]; 
+    private static String[] recipients = new String[100]; 
     private static int sentCount = 0; 
     private static int storedCount = 0; 
     private static int discardCount = 0;
-/*
-ArrayList<Message> sentMessages = new ArrayList<>(); 
-ArrayList<Message> storedMessages = new ArrayList<>(); 
-ArrayList<Message> discardedMessages = new ArrayList<>(); 
-ArrayList<String> messageHashes = new ArrayList<>(); 
-ArrayList<String> messageIDs = new ArrayList<>(); 
-*/
+
 //=========== Constructor =============
 
     public Message(int numMessagesSent, String recipient, String message) { 
@@ -42,111 +37,7 @@ ArrayList<String> messageIDs = new ArrayList<>();
         createMessageHash(); 
 
     } 
-// Display sender and recipient of stored messages 
 
-public static void displayStoredMessages(ArrayList<Message> storedMessages) { 
-
-    for (Message msg : storedMessages) { 
-
-        System.out.println("Recipient: " + msg.getRecipient()); 
-
-        System.out.println("Message: " + msg.getMessage()); 
-
-        System.out.println(); 
-
-    }
-}
-// Longest message 
-
-public static String getLongestMessage(ArrayList<Message> messages) { 
-
-    String longest = ""; 
-
-    for (Message msg : messages) { 
-
-        if (msg.getMessage().length() > longest.length()) { 
-
-            longest = msg.getMessage(); 
-
-        } 
-    } 
-    return longest; 
-}
-// ========= Search by Message ID =====
-
-public static Message searchMessageID( 
-
-        ArrayList<Message> messages, 
-
-        String messageID) { 
-
-    for (Message msg : messages) { 
-
-        if (msg.getMessageID().equals(messageID)) { 
-
-            return msg; 
-
-        } 
-    } 
-
-    return null; 
-} 
-// Search by recipient 
-
-public static ArrayList<Message> searchRecipient( 
-
-        ArrayList<Message> messages, 
-
-        String recipient) { 
-
-    ArrayList<Message> results = new ArrayList<>(); 
-
-    for (Message msg : messages) { 
-
-        if (msg.getRecipient().equals(recipient)) { 
-
-            results.add(msg); 
-
-        } 
-    } 
-    return results; 
-}
-// Delete by hash 
-
-public static boolean deleteMessageHash( 
-
-        ArrayList<Message> messages, 
-
-        String hash) { 
-
-    for (int i = 0; i < messages.size(); i++) { 
-
-        if (messages.get(i).getMessageHash().equals(hash)) { 
-
-            messages.remove(i); 
-
-            return true; 
-
-        } 
-    } 
-
-    return false; 
-
-}
-// Display report 
-
-public static void displayReport(ArrayList<Message> messages) { 
-
-    for (Message msg : messages) { 
-
-        System.out.println("Message ID: " + msg.getMessageID()); 
-        System.out.println("Message Hash: " + msg.getMessageHash()); 
-        System.out.println("Recipient: " + msg.getRecipient()); 
-        System.out.println("Message: " + msg.getMessage()); 
-        System.out.println("------------------"); 
-
-    } 
-} 
     private void generateMessageID() { 
 
         Random random = new Random(); 
@@ -209,28 +100,29 @@ public static void displayReport(ArrayList<Message> messages) {
 
     public String sentMessage(int choice) { 
 
-        switch (choice) { 
+    switch (choice) { 
+        case 1: 
+            sentMessages[sentCount] = message; 
+            messageHashes[sentCount] = messageHash; 
+            messageIDs[sentCount] = messageID; 
+            sentCount++; 
+            return "Message successfully sent."; 
+        case 2: 
+            disregardedMessages[discardCount] = message; 
+            discardCount++; 
+            return "Press 0 to delete the message."; 
+        case 3: 
+            messageIDs[storedCount] = messageID;            
+            messageHashes[storedCount] = messageHash;            
+            storedMessages[storedCount] = message; 
+            recipients[storedCount] = recipient; 
+            storedCount++; 
+    return "Message successfully stored."; 
+        default: 
+            return "Invalid option."; 
 
-            case 1: 
-                 sentMessages[sentCount] = message; 
-                 messageHashes[sentCount] = messageHash; 
-                 messageIDs[sentCount] = messageID; 
-                 sentCount++; 
-                return "Message successfully sent."; 
-            case 2: 
-                disregardedMessages[discardCount] = message; 
-                discardCount++; 
-                return "Press 0 to delete message."; 
-            case 3: 
-                 storedMessages[storedCount] = message; 
-                 storedCount++; 
-                storeMessage();
-                return "Message successfully stored.";
-            default: 
-                return "Invalid option."; 
-
-        } 
     } 
+} 
 
     // Print message details 
 
@@ -262,7 +154,7 @@ public static void displayReport(ArrayList<Message> messages) {
         return messageHash; 
 
     } 
-
+//
 public String getRecipient() { 
 
     return recipient; 
@@ -274,6 +166,7 @@ public String getMessage() {
     return message; 
 
 } 
+//
   // // ============= JSON File storage ===============
 public void storeMessage() { 
 
@@ -296,106 +189,101 @@ public void storeMessage() {
     } 
 
 }
-
+// ===== Displays the Sender and Recipient of all stored message =======
 public void displayStoredMessages() { 
-
     for (int i = 0; i < storedCount; i++) { 
 
-        System.out.println(storedMessages[i]); 
+        System.out.println("Recipient: " + recipients[i]); 
+        System.out.println("Message: " + storedMessages[i]); 
+        System.out.println(); 
 
     } 
+    } 
 
-} 
-
+// ====== Displays the longest message =======
 public String displayLongestMessage() { 
 
     String longest = ""; 
-
+    
     for (int i = 0; i < storedCount; i++) { 
 
         if (storedMessages[i] != null && storedMessages[i].length() > longest.length()) {
             longest = storedMessages[i]; 
 
         } 
-
     } 
-    
     return longest; 
-
 } 
-
+// ======== search for messageID ========
 public String searchMessageID(String id) { 
 
-    for (int i = 0; i < sentCount; i++) { 
+ for (int i = 0; i < storedCount; i++) { 
 
         if (messageIDs[i] != null && messageIDs[i].equals(id)) { 
-
-            return sentMessages[i]; 
-
+            return storedMessages[i]; 
         } 
     } 
 
     return "Message ID not found."; 
-
 } 
 
-public String searchRecipient(String recipientNumber) { 
+// ====== Seearch for recipient ======
+public static void searchRecipient(String searchRecipient) { 
 
-    String result = ""; 
+    boolean found = false; 
 
     for (int i = 0; i < storedCount; i++) { 
 
-        if (storedMessages[i] != null) { 
+        if (recipients[i].equals(searchRecipient)) { 
 
-            result += storedMessages[i] + "\n"; 
+            System.out.println("Recipient: " + recipients[i]); 
+            System.out.println("Message: " + storedMessages[i]); 
+            System.out.println(); 
+            found = true; 
 
         } 
 
     } 
-
-    if (result.isEmpty()) { 
-
-        return "No messages found."; 
-
+    if (!found) { 
+        System.out.println("No messages found for this recipient."); 
     } 
-
-    return result; 
-
 } 
+
+// ======== Delete =========
 
 public String deleteMessage(String hash) { 
 
-    for (int i = 0; i < sentCount; i++) { 
+for (int i = 0; i < storedCount; i++) { 
 
         if (messageHashes[i] != null && messageHashes[i].equals(hash)) { 
-
-            String deleted = sentMessages[i]; 
-            sentMessages[i] = null; 
-            return "Message: \"" + deleted + "\" successfully deleted."; 
+            
+            String deleted = storedMessages[i]; 
+            storedMessages[i] = null; 
+            messageHashes[i] = null; 
+            messageIDs[i] = null; 
+            recipients[i] = null; 
+            return "Message successfully deleted."; 
 
         } 
-
     } 
-
     return "Message hash not found."; 
-
 } 
  // ========= Display Report ===========
 
 public static void displayReport() { 
     
-   System.out.println("\n===== REPORT ====="); 
+ System.out.println("===== STORED MESSAGE REPORT ====="); 
 
-    for (int i = 0; i < sentCount; i++) { 
+    for (int i = 0; i < storedCount; i++) { 
 
-        if (sentMessages[i] != null) { 
+        if (storedMessages[i] != null) { 
 
             System.out.println("Message ID: " + messageIDs[i]); 
             System.out.println("Message Hash: " + messageHashes[i]); 
-            System.out.println("Message: " + sentMessages[i]); 
-            System.out.println(); 
-
+            System.out.println("Recipient: " + recipients[i]); 
+            System.out.println("Message: " + storedMessages[i]); 
+            System.out.println("-------------------------"); 
         } 
-    } 
-} 
+    }  
+}
 }

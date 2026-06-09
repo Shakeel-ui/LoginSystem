@@ -31,7 +31,7 @@ public class Login {
 }
     
     Scanner input = new Scanner(System.in); 
- 
+
     // ================= USERNAME ================= 
 
     public boolean checkUserName() { 
@@ -47,10 +47,10 @@ public class Login {
             return "Username successfully captured."; 
 
         } else { 
-
+       
             return "Username is not correctly formatted; please ensure that your username contains an "
                     + "underscore and is no more than five characters in length."; 
-
+          
         } 
     } 
 
@@ -114,8 +114,8 @@ public class Login {
         
         System.out.print("Enter username: "); 
         username = input.nextLine(); 
-        System.out.println(registerUsername()); 
-        
+        System.out.println(registerUsername());
+            
         System.out.print("Enter password: ");       
         password = input.nextLine();       
         System.out.println(registerPassword());  
@@ -155,12 +155,21 @@ public class Login {
         System.out.print("Enter password: "); 
         String pass = input.nextLine(); 
         
-        boolean status = loginUser(user, pass); 
+        boolean status = loginUser(user, pass);
         
+         if (status) {
         System.out.println(returnLoginStatus(status)); 
-
+         }
+         else{
+             System.out.println("Username or password incorrect, please try again.");            
+             login();
+         }
     } 
-
+    // ========== GET NAME =======
+    public String getName(){
+        return firstName + " " + lastName;
+    }
+    
     // ================= MAIN ================= 
 
     public static void main(String[] args) { 
