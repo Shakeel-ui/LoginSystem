@@ -12,8 +12,9 @@ public class Menu {
     Scanner input = new Scanner(System.in); 
 
         Login obj = new Login(); 
-
-        // LOGIN SECTION 
+        Message msg = new Message(0,"","" );
+        
+        // LOGIN SECTION =====
 
         obj.registerUser(); 
         obj.login(); 
@@ -33,8 +34,10 @@ public class Menu {
                     1. Send Messages 
 
                     2. Show recently sent messages 
+                               
+                    3. Quit
 
-                    3. Quit 
+                    4. Stored Messages 
 
                     """); 
 
@@ -58,7 +61,7 @@ public class Menu {
                         System.out.print("Enter message: "); 
                         String messageText = input.nextLine(); 
         
-                        Message msg = new Message(i, recipient, messageText); 
+                        msg = new Message(i, recipient, messageText); 
                         System.out.println(msg.checkRecipientCell()); 
                         System.out.println(msg.checkMessageLength()); 
                         System.out.println(""" 
@@ -88,12 +91,74 @@ public class Menu {
                     System.out.println("Coming Soon."); 
                     break; 
                 case 3: 
-                    System.out.println("Goodbye."); 
-                    break; 
+                 System.out.println("Goodbye.");
+                    case 4: 
+                        int storedChoice; 
+                    
+               do { 
+
+        System.out.println("\n===== STORED MESSAGES ====="); 
+        System.out.println("1. Display sender and recipient"); 
+        System.out.println("2. Display longest message"); 
+        System.out.println("3. Search by Message ID"); 
+        System.out.println("4. Search by recipient"); 
+        System.out.println("5. Delete by message hash"); 
+        System.out.println("6. Display report"); 
+        System.out.println("7. Back"); 
+
+        storedChoice = input.nextInt(); 
+        input.nextLine(); 
+
+        switch (storedChoice) { 
+
+            case 1: 
+                msg.displayStoredMessages(); 
+                break; 
+            case 2: 
+                System.out.println(msg.displayLongestMessage()); 
+                break; 
+            case 3: 
+
+                System.out.print("Enter Message ID: "); 
+                String id = input.nextLine(); 
+                System.out.println(msg.searchMessageID(id)); 
+                break; 
+
+            case 4: 
+
+                System.out.print("Enter recipient: "); 
+                String recipientSearch = input.nextLine(); 
+                System.out.println(msg.searchRecipient(recipientSearch)); 
+
+                break; 
+
+            case 5: 
+
+                System.out.print("Enter Message Hash: "); 
+                String hash = input.nextLine(); 
+                System.out.println(msg.deleteMessage(hash)); 
+                break; 
+
+            case 6: 
+                Message.displayReport(); 
+                break; 
+
+            case 7: 
+                break; 
+            default: 
+                System.out.println("Invalid option."); 
+
+        } 
+
+           } 
+               while (storedChoice != 7); 
+    break;
+             
                 default: 
                     System.out.println("Invalid option."); 
             } 
-        } while (option != 3); 
+        } while (option != 4); 
 }
 }
 
+//
