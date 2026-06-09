@@ -13,7 +13,7 @@ public class Menu {
 
         Login obj = new Login(); 
 
-        // LOGIN SECTION 
+        // LOGIN SECTION =====
 
         obj.registerUser(); 
         obj.login(); 
@@ -97,3 +97,4 @@ public class Menu {
 }
 }
 
+//
